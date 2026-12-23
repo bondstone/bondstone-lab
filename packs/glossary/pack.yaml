@@ -1,0 +1,62 @@
+version: 0.1.0
+engine: ^1.0
+description: >-
+  One document per term that a project uses with a meaning of its own, so that code,
+  specs and people use one word for one thing. A term that falls out of use names the
+  term that replaces it.
+
+types:
+  term:
+    description: >-
+      One term: a word or phrase that the project uses with a meaning of its own, or that
+      readers could take in more than one way. Write one when a word starts to matter, as
+      proposed, and accept it once the team uses it. Keep the definition to a few
+      sentences; say what the term is not when that is the usual mistake.
+    id: TERM-{n:3}
+    path: docs/glossary/{id}-{slug}.md
+    sections: [Definition]
+    traits:
+      lifecycle:
+        statuses: [proposed, accepted, deprecated, rejected]
+        new: [proposed, accepted]
+        steps:
+          proposed: [accepted, rejected]
+          accepted: [deprecated]
+
+links:
+  replaced-by:
+    description: >-
+      The term to use instead of this one. Write it when a term is deprecated; a term
+      that is dropped with nothing in its place is rejected instead.
+    from: term
+    to: term
+    max: 1
+    inverse: replaces
+
+rules:
+  replacement-named:
+    description: >-
+      A deprecated term names the term that replaces it, so that a reader who meets the
+      old word knows which one to use.
+    select: { type: term, status: deprecated }
+    require: { link: replaced-by }
+    hint: >-
+      Add "replaced-by: <id>" to {node}, naming the term to use instead. If nothing
+      replaces it, ask the user whether it should be rejected rather than deprecated.
+  replacement-in-use:
+    description: >-
+      A term is replaced only by a term that is accepted, so that following the
+      replacement never leads to a word that is itself out of use or not agreed yet.
+    select: { type: term }
+    require: { link: replaced-by, all: { status: accepted } }
+    hint: >-
+      Make {node} point at the accepted term that is used now instead of {target}, or
+      accept {target} first if the team agrees.
+
+views:
+  glossary:
+    file: docs/glossary/README.md
+    title: Glossary
+    layout: table
+    select: { type: term }
+    columns: [id, title, status, replaced-by]

@@ -1,0 +1,4 @@
+description: >-
+  A deprecated term that names no replacement fails; a rejected one needs none.
+expect:
+  - { rule: glossary/replacement-named, node: TERM-003, severity: error, detail: replaced-by }

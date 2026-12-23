@@ -1,0 +1,35 @@
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The engine and library that the components are tested with. Until bondstone 1.0.0 is
+      # released, only its release candidates exist, and each must be named by its version.
+      BONDSTONE_VERSION: 1.0.0-rc.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bondstone
+        run: |
+          curl -fsSLO "https://github.com/bondstone/bondstone/releases/download/v$BONDSTONE_VERSION/install.sh"
+          sh install.sh --version "$BONDSTONE_VERSION" --prefix "$RUNNER_TEMP/bondstone"
+          sh install.sh library --version "$BONDSTONE_VERSION" --prefix "$RUNNER_TEMP/bondstone"
+          echo "$RUNNER_TEMP/bondstone/bin" >> "$GITHUB_PATH"
+          rm install.sh
+      - name: Run the fixtures of every component
+        run: |
+          set --
+          for d in packs/* bridges/* adapters/* presets/*; do
+            if [ -d "$d" ]; then set -- "$@" "$d"; fi
+          done
+          bondstone pack test "$@"

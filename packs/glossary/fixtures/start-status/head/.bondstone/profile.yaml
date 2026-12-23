@@ -1,0 +1,4 @@
+engine: ^1.0
+target: main
+packs: [glossary@^0.1]
+managed: [docs]

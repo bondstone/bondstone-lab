@@ -1,0 +1,4 @@
+description: >-
+  A term replaced by a term that is only proposed fails: the replacement must be accepted.
+expect:
+  - { rule: glossary/replacement-in-use, node: TERM-003, severity: error, detail: TERM-005 }

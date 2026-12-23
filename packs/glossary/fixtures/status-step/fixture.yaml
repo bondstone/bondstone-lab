@@ -1,0 +1,8 @@
+description: >-
+  An accepted term cannot go back to proposed, nor a rejected one be accepted; a word that
+  comes back is a new term.
+message: |
+  Revisit the terms habit and routine
+expect:
+  - { rule: history.step, node: TERM-001, severity: error }
+  - { rule: history.step, node: TERM-004, severity: error }

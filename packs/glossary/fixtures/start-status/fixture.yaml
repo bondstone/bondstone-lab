@@ -1,0 +1,7 @@
+description: >-
+  A new term may be proposed or accepted, but not deprecated: a term is deprecated only
+  after it was in use.
+message: |
+  Add the terms streak and chain
+expect:
+  - { rule: history.new-status, node: TERM-003, severity: error }
