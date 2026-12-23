@@ -1,0 +1,12 @@
+{
+  "name": "bondstone-author",
+  "version": "0.1.0",
+  "description": "Skills for writing bondstone packs, bridges, adapters and presets, with their fixtures, and for trying them in a project.",
+  "author": {
+    "name": "bondstone"
+  },
+  "homepage": "https://github.com/bondstone/bondstone-lab",
+  "repository": "https://github.com/bondstone/bondstone-lab",
+  "license": "MIT",
+  "keywords": ["bondstone", "specs", "documentation"]
+}

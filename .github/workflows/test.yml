@@ -33,3 +33,27 @@ jobs:
             if [ -d "$d" ]; then set -- "$@" "$d"; fi
           done
           bondstone pack test "$@"
+
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BONDSTONE_VERSION: 1.0.0-rc.1
+      PLUGIN: plugins/bondstone-author
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the manifests
+        run: |
+          jq -e '.name and .owner.name and (.plugins | length > 0) and all(.plugins[]; .name and .source)' .claude-plugin/marketplace.json
+          jq -e '.name == "bondstone-author" and (.version | test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' "$PLUGIN/.claude-plugin/plugin.json"
+          for skill in "$PLUGIN"/skills/*/SKILL.md; do
+            name=$(basename "$(dirname "$skill")")
+            head -1 "$skill" | grep -qx -- '---' || { echo "$skill: no frontmatter"; exit 1; }
+            grep -qx "name: $name" "$skill" || { echo "$skill: name is not $name"; exit 1; }
+            grep -q '^description: .' "$skill" || { echo "$skill: no description"; exit 1; }
+          done
+      - name: Check that the reference is the format of the tested version
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/bondstone/bondstone/v$BONDSTONE_VERSION/docs/format.md" -o "$RUNNER_TEMP/format.md"
+          diff -u "$RUNNER_TEMP/format.md" "$PLUGIN/skills/bondstone-component/format.md"
+          grep -q "bondstone $BONDSTONE_VERSION reads them" "$PLUGIN/skills/bondstone-component/SKILL.md"
