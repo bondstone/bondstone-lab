@@ -6,6 +6,17 @@ Experimental packs, bridges, adapters and presets for [bondstone](https://github
 | --- | --- | --- |
 | [`glossary`](packs/glossary/pack.yaml) pack | 0.1.0 | One document per term that the project uses with a meaning of its own. A deprecated term names the accepted term that replaces it. |
 
+## The plugin for writing components
+
+`bondstone-author` is a Claude Code plugin with two skills: `bondstone-component`, which designs a pack, bridge, adapter or preset with you, writes it with its fixtures, and tests it until `bondstone pack test` passes, and `bondstone-try`, which adds a component from a git source such as this one to one of your projects and collects what gets in the way. Install it in Claude Code:
+
+```text
+/plugin marketplace add bondstone/bondstone-lab
+/plugin install bondstone-author@bondstone-lab
+```
+
+The skills are plain Agent Skills in [`plugins/bondstone-author/skills/`](plugins/bondstone-author/skills/), which other agents can use as they are. They describe bondstone 1.0.0-rc.1; once they have proven themselves, they move to bondstone.
+
 ## Use it in a project
 
 List this repository under `sources` in the project's `.bondstone/profile.yaml`, and name the components that you want:
@@ -37,7 +48,9 @@ bondstone looks for each component first in the project's own `.bondstone/`, the
 
 ## Add a component
 
-A component is a folder of `packs/`, `bridges/`, `adapters/` or `presets/`, laid out as in bondstone's [format reference](https://github.com/bondstone/bondstone/blob/main/docs/format.md):
+A component is a folder of `packs/`, `bridges/`, `adapters/` or `presets/`, laid out as in bondstone's [format reference](https://github.com/bondstone/bondstone/blob/main/docs/format.md). With the plugin installed, ask Claude for it: the skill `bondstone-component` takes these steps with you.
+
+By hand:
 
 1. Write its manifest at version `0.1.0`, with `engine: ^1.0`, and a template for each document type of a pack.
 2. Give every rule a fixture that breaks it, and give the component one fixture that passes, in `fixtures/<name>/`.

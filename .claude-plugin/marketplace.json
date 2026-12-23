@@ -1,0 +1,16 @@
+{
+  "name": "bondstone-lab",
+  "owner": {
+    "name": "bondstone"
+  },
+  "metadata": {
+    "description": "Experimental Claude Code plugins for bondstone, tried here before they move to bondstone itself."
+  },
+  "plugins": [
+    {
+      "name": "bondstone-author",
+      "source": "./plugins/bondstone-author",
+      "description": "Skills for writing bondstone packs, bridges, adapters and presets, with their fixtures, and for trying them in a project."
+    }
+  ]
+}
